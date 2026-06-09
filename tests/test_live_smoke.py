@@ -15,9 +15,9 @@ def test_real_model_end_to_end(tmp_path):
     db_path = tmp_path / "test.db"
     init_database(db_path)
     memory_repo = MemoryRepository(db_path)
-    app = build_studymate_graph()
+    app = build_studymate_graph(memory_repo=memory_repo)
     result = app.invoke(
-        {"user_id": "default", "message": "我今天学了 RAG，但 MRR 还不太懂", "memory_repo": memory_repo},
+        {"user_id": "default", "message": "我今天学了 RAG，但 MRR 还不太懂"},
         config={"configurable": {"thread_id": "default"}},
     )
 

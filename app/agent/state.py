@@ -17,6 +17,4 @@ class StudyMateState(TypedDict, total=False):
     traces: list[dict[str, Any]]
     profile: dict[str, Any]
     weaknesses: list[str]
-    memory_repo: Any
-    rag_service: Any
     messages: Annotated[list[BaseMessage], add_messages]

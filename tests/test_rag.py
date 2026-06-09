@@ -34,3 +34,19 @@ def test_rag_service_returns_relevant_chunk_with_real_embedding(tmp_path: Path):
 
     assert results[0]["section"] == "Agent"
     assert results[0]["score"] > 0
+
+
+@pytest.mark.integration
+def test_rag_service_handles_more_than_ten_chunks_with_dashscope_embedding(tmp_path: Path):
+    knowledge = tmp_path / "large_note.md"
+    sections = [
+        f"# Section {index}\n这是第 {index} 段学习资料，包含 RAG、Agent、Memory、Function Calling 的复习内容。"
+        for index in range(12)
+    ]
+    sections.append("# Agent Runtime\nAgent Runtime 负责状态管理、工具调用、循环控制和异常处理。")
+    knowledge.write_text("\n\n".join(sections), encoding="utf-8")
+
+    service = RagService.from_file(knowledge, persist_dir=tmp_path / "large_chroma")
+    results = service.search("Agent Runtime 工具调用", top_k=1)
+
+    assert results[0]["section"] == "Agent Runtime"

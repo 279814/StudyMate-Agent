@@ -14,6 +14,9 @@ def build_embeddings() -> OpenAIEmbeddings:
         model=settings.embedding_model,
         api_key=settings.llm_api_key,
         base_url=settings.llm_base_url,
+        tiktoken_enabled=False,
+        check_embedding_ctx_length=False,
+        chunk_size=10,
     )
 
 

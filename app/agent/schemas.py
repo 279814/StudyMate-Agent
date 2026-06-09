@@ -57,6 +57,10 @@ class QuizQuestion(BaseModel):
     expected_points: list[str]
 
 
+class QuizSet(BaseModel):
+    questions: list[QuizQuestion]
+
+
 class GradeResult(BaseModel):
     score: int = Field(ge=0, le=100)
     strengths: list[str]

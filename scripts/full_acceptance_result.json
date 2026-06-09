@@ -1,0 +1,598 @@
+{
+  "user_id": "acceptance-1781020962",
+  "steps": [
+    {
+      "name": "health",
+      "status_code": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "make_plan",
+      "status_code": 200,
+      "body": {
+        "user_id": "acceptance-1781020962",
+        "intent": "make_plan",
+        "answer": "{\n  \"goal\": \"14天准备AI应用开发实习面试\",\n  \"daily_time\": \"2小时\",\n  \"focus_topics\": [\n    \"大模型基础与API调用\",\n    \"Prompt Engineering\",\n    \"RAG（检索增强生成）架构\",\n    \"LangChain/LlamaIndex开发框架\",\n    \"Agent智能体与Function Calling\",\n    \"AI应用部署与性能优化\"\n  ],\n  \"stages\": [\n    {\n      \"name\": \"大模型基础与Prompt工程\",\n      \"days\": \"第1-3天\",\n      \"tasks\": [\n        \"复习Transformer基础架构及主流开源/闭源大模型特性\",\n        \"掌握主流大模型API调用、流式输出（Streaming）及并发处理\",\n        \"学习Prompt Engineering高级技巧（Few-shot、CoT、ReAct等）\",\n        \"手写实现一个带上下文记忆的多轮对话CLI工具\"\n      ]\n    },\n    {\n      \"name\": \"RAG架构与向量数据库\",\n      \"days\": \"第4-7天\",\n      \"tasks\": [\n        \"深入理解RAG全链路：文档解析、Chunking策略、Embedding、检索与重排（Rerank）\",\n        \"掌握主流向量数据库（Milvus、Chroma、FAISS）的索引原理与API使用\",\n        \"学习LangChain/LlamaIndex核心组件（Document Loaders、Retrievers、Chains）\",\n        \"搭建一个支持PDF/Markdown解析及混合检索的本地知识库问答系统\"\n      ]\n    },\n    {\n      \"name\": \"Agent开发与工具调用\",\n      \"days\": \"第8-11天\",\n      \"tasks\": [\n        \"理解Agent核心机制：规划（Planning）、记忆（Memory）、工具调用（Tool Use）\",\n        \"深入学习Function Calling原理及复杂JSON Schema的定义与解析\",\n        \"掌握LangGraph或AutoGen框架，构建多步推理与状态机工作流\",\n        \"开发一个具备联网搜索、代码执行或数据库查询能力的自定义Agent\"\n      ]\n    },\n    {\n      \"name\": \"项目复盘与面试冲刺\",\n      \"days\": \"第12-14天\",\n      \"tasks\": [\n        \"使用STAR法则重构简历中的AI项目，总结难点（如幻觉抑制、召回率提升、Token降本）\",\n        \"复习高频面试题：RAG优化策略、长文本处理方案、大模型评估指标（Ragas等）\",\n        \"了解AI应用工程化部署：FastAPI接口封装、Docker容器化、异步队列与缓存机制\",\n        \"进行全真模拟面试，复盘技术表达逻辑与项目深度\"\n      ]\n    }\n  ]\n}",
+        "memory_updated": true,
+        "traces": [
+          {
+            "tool_name": "plan_chain",
+            "tool_input": {
+              "message": "我想 14 天准备 AI 应用开发实习面试，每天学习 2 小时",
+              "fallback_topics": [
+                "RAG",
+                "Agent",
+                "Function Calling",
+                "Memory"
+              ]
+            },
+            "tool_output": {
+              "goal": "14天准备AI应用开发实习面试",
+              "daily_time": "2小时",
+              "focus_topics": [
+                "大模型基础与API调用",
+                "Prompt Engineering",
+                "RAG（检索增强生成）架构",
+                "LangChain/LlamaIndex开发框架",
+                "Agent智能体与Function Calling",
+                "AI应用部署与性能优化"
+              ],
+              "stages": [
+                {
+                  "name": "大模型基础与Prompt工程",
+                  "days": "第1-3天",
+                  "tasks": [
+                    "复习Transformer基础架构及主流开源/闭源大模型特性",
+                    "掌握主流大模型API调用、流式输出（Streaming）及并发处理",
+                    "学习Prompt Engineering高级技巧（Few-shot、CoT、ReAct等）",
+                    "手写实现一个带上下文记忆的多轮对话CLI工具"
+                  ]
+                },
+                {
+                  "name": "RAG架构与向量数据库",
+                  "days": "第4-7天",
+                  "tasks": [
+                    "深入理解RAG全链路：文档解析、Chunking策略、Embedding、检索与重排（Rerank）",
+                    "掌握主流向量数据库（Milvus、Chroma、FAISS）的索引原理与API使用",
+                    "学习LangChain/LlamaIndex核心组件（Document Loaders、Retrievers、Chains）",
+                    "搭建一个支持PDF/Markdown解析及混合检索的本地知识库问答系统"
+                  ]
+                },
+                {
+                  "name": "Agent开发与工具调用",
+                  "days": "第8-11天",
+                  "tasks": [
+                    "理解Agent核心机制：规划（Planning）、记忆（Memory）、工具调用（Tool Use）",
+                    "深入学习Function Calling原理及复杂JSON Schema的定义与解析",
+                    "掌握LangGraph或AutoGen框架，构建多步推理与状态机工作流",
+                    "开发一个具备联网搜索、代码执行或数据库查询能力的自定义Agent"
+                  ]
+                },
+                {
+                  "name": "项目复盘与面试冲刺",
+                  "days": "第12-14天",
+                  "tasks": [
+                    "使用STAR法则重构简历中的AI项目，总结难点（如幻觉抑制、召回率提升、Token降本）",
+                    "复习高频面试题：RAG优化策略、长文本处理方案、大模型评估指标（Ragas等）",
+                    "了解AI应用工程化部署：FastAPI接口封装、Docker容器化、异步队列与缓存机制",
+                    "进行全真模拟面试，复盘技术表达逻辑与项目深度"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "learn_topic",
+      "status_code": 200,
+      "body": {
+        "user_id": "acceptance-1781020962",
+        "intent": "learn_topic",
+        "answer": "你好！针对你正在准备的 **AI应用开发实习面试**，关于“**Agent Runtime 是怎么设计的**”这道高频面试题（★★★★☆），我为你整理了结构化的解答思路。\n\n这道题的核心考察点是：**你是否理解 Agent 不是“简单调用一次大模型接口”，而是需要一个运行时系统（Runtime）来管理任务执行的全生命周期。**\n\n以下是为你梳理的回答框架和核心知识点：\n\n### 一、 核心定义（一句话破题）\nAgent Runtime 可以理解为 Agent 的**任务执行引擎**。它的核心作用是：让 Agent 的推理、工具调用、状态更新、异常处理和最终输出，都在一个**可控的执行框架**里完成，负责管理一次任务从开始到结束的完整过程。\n\n### 二、 Runtime 的核心设计流程（面试回答主干）\n在面试中，建议按照以下 **8 个关键模块** 来阐述 Runtime 的设计：\n\n| 设计模块 | 核心职责与实现细节 |\n| :--- | :--- |\n| **1. 任务入口** | 接收用户输入，初始化任务。 |\n| **2. 状态与上下文管理** | 创建并维护执行上下文，包括：用户问题、历史对话信息、当前执行状态、可用工具列表（Tools）以及中间结果。 |\n| **3. 规划与决策** | 将上下文组装成 Prompt 交给大模型，让模型判断下一步动作：是直接生成最终回答，还是需要调用外部工具（Function Calling）。 |\n| **4. 工具调用 (Tool Execution)** | 如果模型决定调用工具，Runtime 负责解析模型生成的 `tool_call`，**校验工具名称和参数合法性**，然后路由并执行对应的工具代码或 API。 |\n| **5. 结果回写** | 工具执行完毕后，Runtime 将返回结果（或错误信息）格式化并**写回上下文**，作为模型下一步推理的依据。 |\n| **6. 循环控制 (Loop Control)** | 因为 Agent 可能会多轮执行，Runtime 必须控制执行循环。例如：**限制最大思考步数（Max Steps）**、限制最大工具调用次数、设置超时时间，避免陷入死循环或导致 Token 成本失控。 |\n| **7. 异常处理与降级** | 处理运行中的各种异常（如：工具调用失败、参数错误、接口超时、模型输出 JSON 格式不合法等）。Runtime 需要决定是**重试、让模型重新规划，还是触发降级策略**（如直接返回兜底话术）。 |\n| **8. 日志与评估 (Tracing)** | 记录详细的执行 Trace（每一步调用了什么工具、入参、出参、耗时、失败原因），方便后续的 Debug、性能优化和效果评估。 |\n\n### 三、 面试加分项（结合企业级落地经验）\n为了让你的回答脱颖而出，可以结合以下两点进阶思考：\n\n1. **结合 Workflow 保证可控性**：\n   - *话术参考*：“在实际企业项目中，我们通常不会让 Runtime 完全自由循环（纯 ReAct 模式），因为稳定性和成本难以控制。更常见的设计是 **Workflow + Agent 混合模式**。主流程由 Workflow 固定编排（如：意图识别 -> 检索 -> 生成），而在某些需要动态判断的节点（如 Query 改写、复杂工具选择），再交由 Agent Runtime 去自主决策。”\n2. **记忆与状态的持久化**：\n   - *话术参考*：“对于长耗时任务，Runtime 还需要设计状态持久化机制（如接入 Redis 或数据库），保存当前的执行进度和中间结果。这样即使服务重启或发生中断，也能从断点恢复，而不是从头开始。”\n\n### 四、 面试实战参考话术（建议熟读并转化为自己的语言）\n\n> “我理解 Agent Runtime 本质上是 Agent 的**任务执行引擎**。\n> \n> 当用户输入任务后，Runtime 首先会**创建执行上下文**，把用户问题、历史记忆和可用工具打包交给大模型。模型判断需要调用工具时，Runtime 会负责**解析 tool call、校验参数并执行工具**，然后把结果**回写到上下文**中让模型继续推理。\n> \n> 在设计上，我认为 Runtime 最关键的是**可控性**。首先是**循环控制**，必须限制最大执行步数和超时时间，防止死循环和成本失控；其次是**异常处理**，遇到工具报错或模型格式输出错误时，要有重试或降级机制；最后是**日志追踪**，记录每一步的 Trace 方便后续排查。\n> \n> 总结来说，Runtime 就是把大模型的‘思考’和外部工具的‘执行’串联起来，并通过状态管理和循环控制，确保复杂任务能在一个**稳定、可控的框架**内闭环。”\n\n---\n**💡 学习建议：**\n你今天的 2 小时学习目标中，可以将重点放在 **Agent 智能体与 Function Calling** 模块。建议你在本地用 LangChain 或 LlamaIndex 手写一个简单的 ReAct 循环（包含 Max iterations 限制和 Tool 错误捕获），这样在面试被追问代码细节时会非常有底气！\n\n需要我为你生成一段带有“循环控制和异常处理”的 Agent Runtime 伪代码示例吗？",
+        "memory_updated": true,
+        "traces": [
+          {
+            "tool_name": "rag_retriever",
+            "tool_input": {
+              "query": "Agent Runtime 是怎么设计的",
+              "top_k": 5
+            },
+            "tool_output": {
+              "chunks": [
+                {
+                  "content": "**高频程度：★★★★☆**  \n**考察点：**\n这道题考察你是否理解 Agent 不是“调用一次大模型接口”，而是需要一个运行时系统来管理任务执行过程。面试官想听的是：Agent 在运行时如何接收任务、维护状态、调用工具、处理异常、控制循环、保存上下文，并最终输出结果。  \n**回答框架：**\n任务入口 → 状态管理 → 规划执行 → 工具调用 → 结果回写 → 循环控制 → 异常处理 → 日志与评估  \n**参考回答：**\nAgent Runtime 可以理解为 Agent 的**任务执行引擎**，负责管理一次 Agent 任务从开始到结束的完整过程。  \n用户输入任务后，Runtime 会先创建执行上下文，比如用户问题、历史信息、当前状态和可用工具。然后把这些信息交给大模型，让模型判断下一步是直接回答，还是需要调用工具。  \n如果需要调用工具，Runtime 会负责解析模型生成的 tool call，校验工具名称和参数，再去执行对应工具。工具返回结果后，Runtime 会把结果写回上下文，让模型继续判断下一步。  \n因为 Agent 可能会多轮执行，所以 Runtime 还要控制执行循环，比如限制最大步数、最大工具调用次数，避免陷入死循环或者成本失控。  \n同时，Runtime 还要处理异常情况，比如工具调用失败、参数错误、接口超时、模型输出格式不合法等。它需要决定是重试、重新规划，还是降级返回。  \n最后，Runtime 还会记录执行日志，比如每一步调用了什么工具、参数是什么、返回了什么结果、失败原因是什么，方便后续排查和评估。  \n所以我理解 Agent Runtime 的核心作用是：**让 Agent 的推理、工具调用、状态更新、异常处理和最终输出，都在一个可控的执行框架里完成。**  \n![](<images/AI应用开发高频面试题 2026版-HGlCjlEy.png>)",
+                  "source": "data\\knowledge\\ai_interview.md",
+                  "section": "11. Agent Runtime 是怎么设计的？&#x20;",
+                  "score": 0.6712
+                },
+                {
+                  "content": "**高频程度：★★★★★**  \n**考察点：**\n这道题考察你是否理解 Agent 不是“一个大模型接口”，而是一套围绕大模型构建的任务执行系统。面试官想听的是：Agent 由哪些模块组成，每个模块负责什么，以及这些模块如何协同完成任务。  \n**回答框架：**\n用户输入 → 意图理解 → 任务规划 → 工具调用 → 记忆 / 状态管理 → 结果生成 → 反馈与迭代  \n**参考回答：**\nAgent 的大致框架，我理解是以大模型为核心，外面配合**任务规划、工具调用、状态记忆和反馈机制**形成的一套任务执行系统。  \n首先，用户输入一个自然语言任务，Agent 会先理解用户目标，判断这个任务是可以直接回答，还是需要拆成多个步骤执行。  \n如果任务比较复杂，就会进入规划阶段，把任务拆成几个步骤，比如先检索资料，再调用工具，再整理结果。  \n接下来是工具调用。Agent 不只依赖模型自身知识，而是可以调用外部工具，比如知识库检索、数据库查询、API 接口、代码执行等。工具返回结果后，会重新进入模型上下文，作为下一步判断依据。  \n同时，Agent 还需要状态和记忆管理，用来记录当前执行到哪一步、工具返回了什么、中间结果是什么，避免每一步都重新开始。  \n最后，Agent 会根据任务目标、工具结果和上下文生成最终答案。如果中间失败，比如工具调用失败、信息不足或者结果不符合预期，还可以触发重试、重新规划或降级处理。  \n一句话总结：**Agent 不是单次问答，而是“大模型负责理解和决策，工具负责执行能力，记忆负责保存状态，反馈机制负责持续推进任务”。**  \n![](<images/AI应用开发高频面试题 2026版-y1eiuLgx.png>)",
+                  "source": "data\\knowledge\\ai_interview.md",
+                  "section": "9. Agent 的大致框架是什么？&#x20;",
+                  "score": 0.6026
+                },
+                {
+                  "content": "**高频程度：★★★★★**  \n**考察点：**\n面试官想看你是否只知道“Agent = 大模型 + 工具”，还是能理解主流 Agent 架构的差异。重点考察你是否知道 ReAct、Plan-and-Execute、多 Agent、Workflow + Agent 等常见模式，以及它们分别解决什么问题。  \n**回答框架：**\n单 Agent → ReAct → Plan-and-Execute → Reflection → Multi-Agent → Workflow + Agent  \n**参考回答：**\n我理解主流 Agent 架构可以分成几类。  \n第一类是**单 Agent 架构**。也就是一个 Agent 负责理解用户问题、规划任务、调用工具和生成结果。这种架构实现简单，适合任务相对明确、工具数量不多的场景，比如知识库问答、简单数据查询、客服助手等。  \n第二类是 **ReAct 架构**，也就是 Reasoning + Acting。模型会一边思考，一边决定是否调用工具，再根据工具返回结果继续推理。它适合需要边查边答、边执行边判断的任务，比如搜索、数据库查询、工具调用型问答。  \n第三类是 **Plan-and-Execute 架构**。它会先让模型生成一个任务计划，再按步骤执行。相比 ReAct，它更适合复杂任务，因为先规划可以让任务路径更清晰。比如生成报告、复杂数据分析、多步骤办公自动化等场景，就比较适合这种模式。  \n第四类是 **Reflection / Self-Correction 架构**。它会在执行后增加自我检查或结果评估环节，如果发现结果不满足目标，就重新规划或重新生成。这种架构主要用来提升结果质量和稳定性，但会增加成本和延迟。  \n第五类是 **Multi-Agent 多智能体架构**。它会把复杂任务拆给不同角色的 Agent，比如规划 Agent、检索 Agent、分析 Agent、执行 Agent、审核 Agent。它适合任务复杂、职责差异明显的场景，但也会带来通信成本、上下文管理和结果一致性问题。",
+                  "source": "data\\knowledge\\ai_interview.md",
+                  "section": "10. 主流 Agent 的架构你是如何理解的？&#x20;",
+                  "score": 0.5893
+                },
+                {
+                  "content": "**高频程度：★★★★★**  \n**考察点：**\n面试官想看你对 Agent 的整体理解。重点不是背“智能体”的定义，而是能不能说清楚：Agent 为什么出现、解决什么问题、和传统 Workflow 有什么区别、在项目里适合什么场景。  \n**回答框架：**\nAgent 是什么 → 解决什么问题 → 核心能力 → 和 Workflow 的区别 → 适用场景 → 局限性  \n**参考回答：**\n我理解的 Agent，不是简单调用一次大模型，而是让大模型具备一定的**任务理解、规划、工具调用和反馈迭代能力**。  \n普通大模型调用更像是一次问答，用户输入问题，模型直接生成结果。  \n但 Agent 更像一个任务执行系统。它会先理解用户目标，再拆解任务，判断是否需要调用工具，比如知识库检索、数据库查询、API 接口或者代码执行，然后根据工具返回结果继续推理，直到完成任务。  \n所以 Agent 的核心能力主要有三点：\n第一是**规划能力**，能把复杂任务拆成步骤；\n第二是**工具调用能力**，能连接外部系统，而不是只靠模型自身知识；\n第三是**状态和反馈能力**，能记录中间结果，并在失败时重试、调整或重新规划。  \n但我不认为 Agent 适合所有场景。流程非常固定、规则明确的任务，用 Workflow 会更稳定；只有当任务路径不确定、需要模型判断、选择工具或者动态调整时，Agent 才更有价值。  \n一句话说：**Agent 是以大模型为决策核心，结合工具、规划、记忆和反馈机制，完成复杂任务的一种工程架构。**",
+                  "source": "data\\knowledge\\ai_interview.md",
+                  "section": "8.  你怎么看 Agent？&#x20;",
+                  "score": 0.5873
+                },
+                {
+                  "content": "**高频程度：★★★★☆**  \n**考察点：**\n这道题考察你是否能区分 **Agent 自主决策** 和 **Workflow 固定流程编排**。面试官想听的是：Agent 不是单纯的模型自我迭代，也不是完全等同于 Workflow，而是可以根据场景采用不同实现方式。  \n**回答框架：**\nAgent 不等于纯自我迭代 → Workflow 不等于 Agent → 两种方式的区别 → 实际项目常用混合模式  \n**参考回答：**\nAgent 模式不一定完全是模型自我迭代，也不完全等同于 Workflow，具体要看业务场景。  \n如果是偏自主型 Agent，它会更像 ReAct 这种循环模式：模型先理解任务，再判断下一步是否需要调用工具，拿到工具结果后继续推理，直到判断任务完成。  \n但在企业项目里，一般不会让 Agent 完全自由运行，因为这样稳定性和可控性比较难保证。更常见的方式是 **Workflow + Agent** 结合。  \n比如主流程可以由 Workflow 控制：先理解需求，再检索资料，再调用工具，再生成结果，最后做校验。流程是固定的，但每个节点里需要智能判断的部分，比如 query 改写、工具选择、结果分析，就交给 Agent 处理。  \n所以我理解两者的关系是：**Workflow 负责稳定可控，Agent 负责不确定环节里的理解、判断和工具选择。**  \n如果业务流程非常明确，比如审批流、固定表单处理，用 Workflow 更合适；如果任务路径不确定，需要动态检索、动态调用工具、根据中间结果调整步骤，就更适合引入 Agent。  \n一句话总结：**Agent 不是让模型无限自我迭代，而是在可控流程里加入模型的规划、判断、工具调用和反馈能力。**  \n![](<images/AI应用开发高频面试题 2026版-41Dgo6GC.png>)",
+                  "source": "data\\knowledge\\ai_interview.md",
+                  "section": "17. Agent 模式是模型的自我迭代还是 Workflow 的方式？&#x20;",
+                  "score": 0.5629
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "review_record",
+      "status_code": 200,
+      "body": {
+        "user_id": "acceptance-1781020962",
+        "intent": "review_record",
+        "answer": "{\n  \"learned\": [\n    \"RAG\",\n    \"Top-K\",\n    \"rerank\"\n  ],\n  \"weaknesses\": [\n    \"MRR\"\n  ],\n  \"summary\": \"你今天主要学习了 RAG、Top-K 和 rerank，但在 MRR 的理解上还有所欠缺，需要重点攻克。\",\n  \"next_actions\": [\n    \"复习 MRR（平均倒数排名）的定义、计算公式及其在 RAG 检索评估中的具体作用\",\n    \"整理 MRR 与其他评估指标（如 Recall、NDCG）的对比，准备面试回答框架\"\n  ]\n}",
+        "memory_updated": true,
+        "traces": [
+          {
+            "tool_name": "review_chain",
+            "tool_input": {
+              "message": "我今天学了 RAG、Top-K 和 rerank，但是 MRR 还不太懂",
+              "signals": {
+                "learned": [
+                  "RAG",
+                  "Top-K",
+                  "rerank",
+                  "MRR"
+                ],
+                "weaknesses": [
+                  "MRR"
+                ],
+                "summary": "你今天主要学习了RAG、Top-K、rerank、MRR。仍需重点复习：MRR。",
+                "next_actions": [
+                  "复习 MRR 的定义、作用和面试回答框架"
+                ]
+              }
+            },
+            "tool_output": {
+              "learned": [
+                "RAG",
+                "Top-K",
+                "rerank"
+              ],
+              "weaknesses": [
+                "MRR"
+              ],
+              "summary": "你今天主要学习了 RAG、Top-K 和 rerank，但在 MRR 的理解上还有所欠缺，需要重点攻克。",
+              "next_actions": [
+                "复习 MRR（平均倒数排名）的定义、计算公式及其在 RAG 检索评估中的具体作用",
+                "整理 MRR 与其他评估指标（如 Recall、NDCG）的对比，准备面试回答框架"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "generate_quiz",
+      "status_code": 200,
+      "body": {
+        "user_id": "acceptance-1781020962",
+        "intent": "generate_quiz",
+        "answer": "1. MRR 的全称是什么？它主要用于评估什么类型的系统或任务？\n参考要点：全称是 Mean Reciprocal Rank（平均倒数排名）。、主要用于评估信息检索、问答系统或推荐系统中，第一个正确答案（或相关文档）的排名位置。\n2. 请写出 MRR 的计算公式，并解释公式中各个符号的含义。\n参考要点：公式为 MRR = (1/|Q|) * Σ(1/rank_i)，其中 i 从 1 到 |Q|。、|Q| 表示查询（Query）的总数。、rank_i 表示第 i 个查询中第一个正确答案（或相关文档）所在的排名位置（从1开始）。\n3. 假设有3个查询，系统返回的结果中，第一个正确答案分别排在第1位、第3位和第5位。请计算该系统的 MRR 值。\n参考要点：第一个查询的倒数排名为 1/1 = 1。、第二个查询的倒数排名为 1/3。、第三个查询的倒数排名为 1/5 = 0.2。、MRR = (1 + 1/3 + 1/5) / 3 = (15/15 + 5/15 + 3/15) / 3 = (23/15) / 3 = 23/45 ≈ 0.511。\n4. MRR 指标有什么局限性？在什么场景下它可能不如 NDCG 或 MAP 适用？\n参考要点：MRR 只考虑第一个正确答案的排名，忽略了后续正确答案的排名情况。、在需要评估多个相关文档的整体排序质量（如网页搜索返回多个相关结果）时，MRR 不够全面。、此时 MAP（考虑所有相关文档的平均精度）或 NDCG（考虑相关文档的等级和位置折扣）更为适用。",
+        "memory_updated": true,
+        "traces": [
+          {
+            "tool_name": "quiz_chain",
+            "tool_input": {
+              "weaknesses": [
+                "MRR"
+              ]
+            },
+            "tool_output": {
+              "questions": [
+                {
+                  "id": 1,
+                  "question": "MRR 的全称是什么？它主要用于评估什么类型的系统或任务？",
+                  "expected_points": [
+                    "全称是 Mean Reciprocal Rank（平均倒数排名）。",
+                    "主要用于评估信息检索、问答系统或推荐系统中，第一个正确答案（或相关文档）的排名位置。"
+                  ]
+                },
+                {
+                  "id": 2,
+                  "question": "请写出 MRR 的计算公式，并解释公式中各个符号的含义。",
+                  "expected_points": [
+                    "公式为 MRR = (1/|Q|) * Σ(1/rank_i)，其中 i 从 1 到 |Q|。",
+                    "|Q| 表示查询（Query）的总数。",
+                    "rank_i 表示第 i 个查询中第一个正确答案（或相关文档）所在的排名位置（从1开始）。"
+                  ]
+                },
+                {
+                  "id": 3,
+                  "question": "假设有3个查询，系统返回的结果中，第一个正确答案分别排在第1位、第3位和第5位。请计算该系统的 MRR 值。",
+                  "expected_points": [
+                    "第一个查询的倒数排名为 1/1 = 1。",
+                    "第二个查询的倒数排名为 1/3。",
+                    "第三个查询的倒数排名为 1/5 = 0.2。",
+                    "MRR = (1 + 1/3 + 1/5) / 3 = (15/15 + 5/15 + 3/15) / 3 = (23/15) / 3 = 23/45 ≈ 0.511。"
+                  ]
+                },
+                {
+                  "id": 4,
+                  "question": "MRR 指标有什么局限性？在什么场景下它可能不如 NDCG 或 MAP 适用？",
+                  "expected_points": [
+                    "MRR 只考虑第一个正确答案的排名，忽略了后续正确答案的排名情况。",
+                    "在需要评估多个相关文档的整体排序质量（如网页搜索返回多个相关结果）时，MRR 不够全面。",
+                    "此时 MAP（考虑所有相关文档的平均精度）或 NDCG（考虑相关文档的等级和位置折扣）更为适用。"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "grade_answer",
+      "status_code": 200,
+      "body": {
+        "user_id": "acceptance-1781020962",
+        "intent": "grade_answer",
+        "answer": "{\n  \"score\": 65,\n  \"strengths\": [\n    \"准确给出了 MRR 的全称（Mean Reciprocal Rank）和基本定义。\",\n    \"清晰解释了 MRR 的核心计算逻辑（第一个相关结果的排名倒数）及其直观意义（排名越靠前分数越高）。\"\n  ],\n  \"problems\": [\n    \"完全缺失了 MRR 在实际项目或具体业务场景中的应用说明，未覆盖参考要点中的'项目应用'。\",\n    \"未提及 MRR 的局限性，也未与其他常见评估指标（如 NDCG、MAP）进行对比分析。\"\n  ],\n  \"suggestion\": \"建议补充 MRR 在实际项目（如问答系统、搜索引擎的 Top-K 检索）中的具体应用场景，说明为何在该场景下选择 MRR。同时，可以简要对比 MRR 与 NDCG 的区别，以展现对评估指标体系的全面理解。\",\n  \"keep_as_weakness\": true\n}",
+        "memory_updated": true,
+        "traces": [
+          {
+            "tool_name": "grade_chain",
+            "tool_input": {
+              "answer": "这是我的答案，请帮我评分：MRR 是 Mean Reciprocal Rank，用第一个相关结果的排名倒数评估检索系统，排名越靠前分数越高。",
+              "local_score_hint": 40
+            },
+            "tool_output": {
+              "score": 65,
+              "strengths": [
+                "准确给出了 MRR 的全称（Mean Reciprocal Rank）和基本定义。",
+                "清晰解释了 MRR 的核心计算逻辑（第一个相关结果的排名倒数）及其直观意义（排名越靠前分数越高）。"
+              ],
+              "problems": [
+                "完全缺失了 MRR 在实际项目或具体业务场景中的应用说明，未覆盖参考要点中的'项目应用'。",
+                "未提及 MRR 的局限性，也未与其他常见评估指标（如 NDCG、MAP）进行对比分析。"
+              ],
+              "suggestion": "建议补充 MRR 在实际项目（如问答系统、搜索引擎的 Top-K 检索）中的具体应用场景，说明为何在该场景下选择 MRR。同时，可以简要对比 MRR 与 NDCG 的区别，以展现对评估指标体系的全面理解。",
+              "keep_as_weakness": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "memory",
+      "status_code": 200,
+      "body": {
+        "profile": {
+          "user_id": "acceptance-1781020962",
+          "goal": "14天准备AI应用开发实习面试",
+          "daily_time": "2小时",
+          "focus_topics": [
+            "大模型基础与API调用",
+            "Prompt Engineering",
+            "RAG（检索增强生成）架构",
+            "LangChain/LlamaIndex开发框架",
+            "Agent智能体与Function Calling",
+            "AI应用部署与性能优化"
+          ]
+        },
+        "recent_records": [
+          {
+            "record_text": "我今天学了 RAG、Top-K 和 rerank，但是 MRR 还不太懂",
+            "learned_topics": [
+              "RAG",
+              "Top-K",
+              "rerank"
+            ],
+            "weaknesses": [
+              "MRR"
+            ],
+            "summary": "你今天主要学习了 RAG、Top-K 和 rerank，但在 MRR 的理解上还有所欠缺，需要重点攻克。",
+            "created_at": "2026-06-09 16:03:55"
+          }
+        ],
+        "weaknesses": [
+          {
+            "topic": "MRR",
+            "level": 1,
+            "mastered": false,
+            "last_seen_at": "2026-06-09 16:03:55"
+          }
+        ]
+      }
+    },
+    {
+      "name": "logs",
+      "status_code": 200,
+      "body": [
+        {
+          "intent": "grade_answer",
+          "tool_name": "grade_chain",
+          "tool_input": {
+            "answer": "这是我的答案，请帮我评分：MRR 是 Mean Reciprocal Rank，用第一个相关结果的排名倒数评估检索系统，排名越靠前分数越高。",
+            "local_score_hint": 40
+          },
+          "tool_output": {
+            "score": 65,
+            "strengths": [
+              "准确给出了 MRR 的全称（Mean Reciprocal Rank）和基本定义。",
+              "清晰解释了 MRR 的核心计算逻辑（第一个相关结果的排名倒数）及其直观意义（排名越靠前分数越高）。"
+            ],
+            "problems": [
+              "完全缺失了 MRR 在实际项目或具体业务场景中的应用说明，未覆盖参考要点中的'项目应用'。",
+              "未提及 MRR 的局限性，也未与其他常见评估指标（如 NDCG、MAP）进行对比分析。"
+            ],
+            "suggestion": "建议补充 MRR 在实际项目（如问答系统、搜索引擎的 Top-K 检索）中的具体应用场景，说明为何在该场景下选择 MRR。同时，可以简要对比 MRR 与 NDCG 的区别，以展现对评估指标体系的全面理解。",
+            "keep_as_weakness": true
+          },
+          "final_answer": "{\n  \"score\": 65,\n  \"strengths\": [\n    \"准确给出了 MRR 的全称（Mean Reciprocal Rank）和基本定义。\",\n    \"清晰解释了 MRR 的核心计算逻辑（第一个相关结果的排名倒数）及其直观意义（排名越靠前分数越高）。\"\n  ],\n  \"problems\": [\n    \"完全缺失了 MRR 在实际项目或具体业务场景中的应用说明，未覆盖参考要点中的'项目应用'。\",\n    \"未提及 MRR 的局限性，也未与其他常见评估指标（如 NDCG、MAP）进行对比分析。\"\n  ],\n  \"suggestion\": \"建议补充 MRR 在实际项目（如问答系统、搜索引擎的 Top-K 检索）中的具体应用场景，说明为何在该场景下选择 MRR。同时，可以简要对比 MRR 与 NDCG 的区别，以展现对评估指标体系的全面理解。\",\n  \"keep_as_weakness\": true\n}",
+          "created_at": "2026-06-09 16:04:31"
+        },
+        {
+          "intent": "generate_quiz",
+          "tool_name": "quiz_chain",
+          "tool_input": {
+            "weaknesses": [
+              "MRR"
+            ]
+          },
+          "tool_output": {
+            "questions": [
+              {
+                "id": 1,
+                "question": "MRR 的全称是什么？它主要用于评估什么类型的系统或任务？",
+                "expected_points": [
+                  "全称是 Mean Reciprocal Rank（平均倒数排名）。",
+                  "主要用于评估信息检索、问答系统或推荐系统中，第一个正确答案（或相关文档）的排名位置。"
+                ]
+              },
+              {
+                "id": 2,
+                "question": "请写出 MRR 的计算公式，并解释公式中各个符号的含义。",
+                "expected_points": [
+                  "公式为 MRR = (1/|Q|) * Σ(1/rank_i)，其中 i 从 1 到 |Q|。",
+                  "|Q| 表示查询（Query）的总数。",
+                  "rank_i 表示第 i 个查询中第一个正确答案（或相关文档）所在的排名位置（从1开始）。"
+                ]
+              },
+              {
+                "id": 3,
+                "question": "假设有3个查询，系统返回的结果中，第一个正确答案分别排在第1位、第3位和第5位。请计算该系统的 MRR 值。",
+                "expected_points": [
+                  "第一个查询的倒数排名为 1/1 = 1。",
+                  "第二个查询的倒数排名为 1/3。",
+                  "第三个查询的倒数排名为 1/5 = 0.2。",
+                  "MRR = (1 + 1/3 + 1/5) / 3 = (15/15 + 5/15 + 3/15) / 3 = (23/15) / 3 = 23/45 ≈ 0.511。"
+                ]
+              },
+              {
+                "id": 4,
+                "question": "MRR 指标有什么局限性？在什么场景下它可能不如 NDCG 或 MAP 适用？",
+                "expected_points": [
+                  "MRR 只考虑第一个正确答案的排名，忽略了后续正确答案的排名情况。",
+                  "在需要评估多个相关文档的整体排序质量（如网页搜索返回多个相关结果）时，MRR 不够全面。",
+                  "此时 MAP（考虑所有相关文档的平均精度）或 NDCG（考虑相关文档的等级和位置折扣）更为适用。"
+                ]
+              }
+            ]
+          },
+          "final_answer": "1. MRR 的全称是什么？它主要用于评估什么类型的系统或任务？\n参考要点：全称是 Mean Reciprocal Rank（平均倒数排名）。、主要用于评估信息检索、问答系统或推荐系统中，第一个正确答案（或相关文档）的排名位置。\n2. 请写出 MRR 的计算公式，并解释公式中各个符号的含义。\n参考要点：公式为 MRR = (1/|Q|) * Σ(1/rank_i)，其中 i 从 1 到 |Q|。、|Q| 表示查询（Query）的总数。、rank_i 表示第 i 个查询中第一个正确答案（或相关文档）所在的排名位置（从1开始）。\n3. 假设有3个查询，系统返回的结果中，第一个正确答案分别排在第1位、第3位和第5位。请计算该系统的 MRR 值。\n参考要点：第一个查询的倒数排名为 1/1 = 1。、第二个查询的倒数排名为 1/3。、第三个查询的倒数排名为 1/5 = 0.2。、MRR = (1 + 1/3 + 1/5) / 3 = (15/15 + 5/15 + 3/15) / 3 = (23/15) / 3 = 23/45 ≈ 0.511。\n4. MRR 指标有什么局限性？在什么场景下它可能不如 NDCG 或 MAP 适用？\n参考要点：MRR 只考虑第一个正确答案的排名，忽略了后续正确答案的排名情况。、在需要评估多个相关文档的整体排序质量（如网页搜索返回多个相关结果）时，MRR 不够全面。、此时 MAP（考虑所有相关文档的平均精度）或 NDCG（考虑相关文档的等级和位置折扣）更为适用。",
+          "created_at": "2026-06-09 16:04:16"
+        },
+        {
+          "intent": "review_record",
+          "tool_name": "review_chain",
+          "tool_input": {
+            "message": "我今天学了 RAG、Top-K 和 rerank，但是 MRR 还不太懂",
+            "signals": {
+              "learned": [
+                "RAG",
+                "Top-K",
+                "rerank",
+                "MRR"
+              ],
+              "weaknesses": [
+                "MRR"
+              ],
+              "summary": "你今天主要学习了RAG、Top-K、rerank、MRR。仍需重点复习：MRR。",
+              "next_actions": [
+                "复习 MRR 的定义、作用和面试回答框架"
+              ]
+            }
+          },
+          "tool_output": {
+            "learned": [
+              "RAG",
+              "Top-K",
+              "rerank"
+            ],
+            "weaknesses": [
+              "MRR"
+            ],
+            "summary": "你今天主要学习了 RAG、Top-K 和 rerank，但在 MRR 的理解上还有所欠缺，需要重点攻克。",
+            "next_actions": [
+              "复习 MRR（平均倒数排名）的定义、计算公式及其在 RAG 检索评估中的具体作用",
+              "整理 MRR 与其他评估指标（如 Recall、NDCG）的对比，准备面试回答框架"
+            ]
+          },
+          "final_answer": "{\n  \"learned\": [\n    \"RAG\",\n    \"Top-K\",\n    \"rerank\"\n  ],\n  \"weaknesses\": [\n    \"MRR\"\n  ],\n  \"summary\": \"你今天主要学习了 RAG、Top-K 和 rerank，但在 MRR 的理解上还有所欠缺，需要重点攻克。\",\n  \"next_actions\": [\n    \"复习 MRR（平均倒数排名）的定义、计算公式及其在 RAG 检索评估中的具体作用\",\n    \"整理 MRR 与其他评估指标（如 Recall、NDCG）的对比，准备面试回答框架\"\n  ]\n}",
+          "created_at": "2026-06-09 16:03:55"
+        },
+        {
+          "intent": "learn_topic",
+          "tool_name": "rag_retriever",
+          "tool_input": {
+            "query": "Agent Runtime 是怎么设计的",
+            "top_k": 5
+          },
+          "tool_output": {
+            "chunks": [
+              {
+                "content": "**高频程度：★★★★☆**  \n**考察点：**\n这道题考察你是否理解 Agent 不是“调用一次大模型接口”，而是需要一个运行时系统来管理任务执行过程。面试官想听的是：Agent 在运行时如何接收任务、维护状态、调用工具、处理异常、控制循环、保存上下文，并最终输出结果。  \n**回答框架：**\n任务入口 → 状态管理 → 规划执行 → 工具调用 → 结果回写 → 循环控制 → 异常处理 → 日志与评估  \n**参考回答：**\nAgent Runtime 可以理解为 Agent 的**任务执行引擎**，负责管理一次 Agent 任务从开始到结束的完整过程。  \n用户输入任务后，Runtime 会先创建执行上下文，比如用户问题、历史信息、当前状态和可用工具。然后把这些信息交给大模型，让模型判断下一步是直接回答，还是需要调用工具。  \n如果需要调用工具，Runtime 会负责解析模型生成的 tool call，校验工具名称和参数，再去执行对应工具。工具返回结果后，Runtime 会把结果写回上下文，让模型继续判断下一步。  \n因为 Agent 可能会多轮执行，所以 Runtime 还要控制执行循环，比如限制最大步数、最大工具调用次数，避免陷入死循环或者成本失控。  \n同时，Runtime 还要处理异常情况，比如工具调用失败、参数错误、接口超时、模型输出格式不合法等。它需要决定是重试、重新规划，还是降级返回。  \n最后，Runtime 还会记录执行日志，比如每一步调用了什么工具、参数是什么、返回了什么结果、失败原因是什么，方便后续排查和评估。  \n所以我理解 Agent Runtime 的核心作用是：**让 Agent 的推理、工具调用、状态更新、异常处理和最终输出，都在一个可控的执行框架里完成。**  \n![](<images/AI应用开发高频面试题 2026版-HGlCjlEy.png>)",
+                "source": "data\\knowledge\\ai_interview.md",
+                "section": "11. Agent Runtime 是怎么设计的？&#x20;",
+                "score": 0.6712
+              },
+              {
+                "content": "**高频程度：★★★★★**  \n**考察点：**\n这道题考察你是否理解 Agent 不是“一个大模型接口”，而是一套围绕大模型构建的任务执行系统。面试官想听的是：Agent 由哪些模块组成，每个模块负责什么，以及这些模块如何协同完成任务。  \n**回答框架：**\n用户输入 → 意图理解 → 任务规划 → 工具调用 → 记忆 / 状态管理 → 结果生成 → 反馈与迭代  \n**参考回答：**\nAgent 的大致框架，我理解是以大模型为核心，外面配合**任务规划、工具调用、状态记忆和反馈机制**形成的一套任务执行系统。  \n首先，用户输入一个自然语言任务，Agent 会先理解用户目标，判断这个任务是可以直接回答，还是需要拆成多个步骤执行。  \n如果任务比较复杂，就会进入规划阶段，把任务拆成几个步骤，比如先检索资料，再调用工具，再整理结果。  \n接下来是工具调用。Agent 不只依赖模型自身知识，而是可以调用外部工具，比如知识库检索、数据库查询、API 接口、代码执行等。工具返回结果后，会重新进入模型上下文，作为下一步判断依据。  \n同时，Agent 还需要状态和记忆管理，用来记录当前执行到哪一步、工具返回了什么、中间结果是什么，避免每一步都重新开始。  \n最后，Agent 会根据任务目标、工具结果和上下文生成最终答案。如果中间失败，比如工具调用失败、信息不足或者结果不符合预期，还可以触发重试、重新规划或降级处理。  \n一句话总结：**Agent 不是单次问答，而是“大模型负责理解和决策，工具负责执行能力，记忆负责保存状态，反馈机制负责持续推进任务”。**  \n![](<images/AI应用开发高频面试题 2026版-y1eiuLgx.png>)",
+                "source": "data\\knowledge\\ai_interview.md",
+                "section": "9. Agent 的大致框架是什么？&#x20;",
+                "score": 0.6026
+              },
+              {
+                "content": "**高频程度：★★★★★**  \n**考察点：**\n面试官想看你是否只知道“Agent = 大模型 + 工具”，还是能理解主流 Agent 架构的差异。重点考察你是否知道 ReAct、Plan-and-Execute、多 Agent、Workflow + Agent 等常见模式，以及它们分别解决什么问题。  \n**回答框架：**\n单 Agent → ReAct → Plan-and-Execute → Reflection → Multi-Agent → Workflow + Agent  \n**参考回答：**\n我理解主流 Agent 架构可以分成几类。  \n第一类是**单 Agent 架构**。也就是一个 Agent 负责理解用户问题、规划任务、调用工具和生成结果。这种架构实现简单，适合任务相对明确、工具数量不多的场景，比如知识库问答、简单数据查询、客服助手等。  \n第二类是 **ReAct 架构**，也就是 Reasoning + Acting。模型会一边思考，一边决定是否调用工具，再根据工具返回结果继续推理。它适合需要边查边答、边执行边判断的任务，比如搜索、数据库查询、工具调用型问答。  \n第三类是 **Plan-and-Execute 架构**。它会先让模型生成一个任务计划，再按步骤执行。相比 ReAct，它更适合复杂任务，因为先规划可以让任务路径更清晰。比如生成报告、复杂数据分析、多步骤办公自动化等场景，就比较适合这种模式。  \n第四类是 **Reflection / Self-Correction 架构**。它会在执行后增加自我检查或结果评估环节，如果发现结果不满足目标，就重新规划或重新生成。这种架构主要用来提升结果质量和稳定性，但会增加成本和延迟。  \n第五类是 **Multi-Agent 多智能体架构**。它会把复杂任务拆给不同角色的 Agent，比如规划 Agent、检索 Agent、分析 Agent、执行 Agent、审核 Agent。它适合任务复杂、职责差异明显的场景，但也会带来通信成本、上下文管理和结果一致性问题。",
+                "source": "data\\knowledge\\ai_interview.md",
+                "section": "10. 主流 Agent 的架构你是如何理解的？&#x20;",
+                "score": 0.5893
+              },
+              {
+                "content": "**高频程度：★★★★★**  \n**考察点：**\n面试官想看你对 Agent 的整体理解。重点不是背“智能体”的定义，而是能不能说清楚：Agent 为什么出现、解决什么问题、和传统 Workflow 有什么区别、在项目里适合什么场景。  \n**回答框架：**\nAgent 是什么 → 解决什么问题 → 核心能力 → 和 Workflow 的区别 → 适用场景 → 局限性  \n**参考回答：**\n我理解的 Agent，不是简单调用一次大模型，而是让大模型具备一定的**任务理解、规划、工具调用和反馈迭代能力**。  \n普通大模型调用更像是一次问答，用户输入问题，模型直接生成结果。  \n但 Agent 更像一个任务执行系统。它会先理解用户目标，再拆解任务，判断是否需要调用工具，比如知识库检索、数据库查询、API 接口或者代码执行，然后根据工具返回结果继续推理，直到完成任务。  \n所以 Agent 的核心能力主要有三点：\n第一是**规划能力**，能把复杂任务拆成步骤；\n第二是**工具调用能力**，能连接外部系统，而不是只靠模型自身知识；\n第三是**状态和反馈能力**，能记录中间结果，并在失败时重试、调整或重新规划。  \n但我不认为 Agent 适合所有场景。流程非常固定、规则明确的任务，用 Workflow 会更稳定；只有当任务路径不确定、需要模型判断、选择工具或者动态调整时，Agent 才更有价值。  \n一句话说：**Agent 是以大模型为决策核心，结合工具、规划、记忆和反馈机制，完成复杂任务的一种工程架构。**",
+                "source": "data\\knowledge\\ai_interview.md",
+                "section": "8.  你怎么看 Agent？&#x20;",
+                "score": 0.5873
+              },
+              {
+                "content": "**高频程度：★★★★☆**  \n**考察点：**\n这道题考察你是否能区分 **Agent 自主决策** 和 **Workflow 固定流程编排**。面试官想听的是：Agent 不是单纯的模型自我迭代，也不是完全等同于 Workflow，而是可以根据场景采用不同实现方式。  \n**回答框架：**\nAgent 不等于纯自我迭代 → Workflow 不等于 Agent → 两种方式的区别 → 实际项目常用混合模式  \n**参考回答：**\nAgent 模式不一定完全是模型自我迭代，也不完全等同于 Workflow，具体要看业务场景。  \n如果是偏自主型 Agent，它会更像 ReAct 这种循环模式：模型先理解任务，再判断下一步是否需要调用工具，拿到工具结果后继续推理，直到判断任务完成。  \n但在企业项目里，一般不会让 Agent 完全自由运行，因为这样稳定性和可控性比较难保证。更常见的方式是 **Workflow + Agent** 结合。  \n比如主流程可以由 Workflow 控制：先理解需求，再检索资料，再调用工具，再生成结果，最后做校验。流程是固定的，但每个节点里需要智能判断的部分，比如 query 改写、工具选择、结果分析，就交给 Agent 处理。  \n所以我理解两者的关系是：**Workflow 负责稳定可控，Agent 负责不确定环节里的理解、判断和工具选择。**  \n如果业务流程非常明确，比如审批流、固定表单处理，用 Workflow 更合适；如果任务路径不确定，需要动态检索、动态调用工具、根据中间结果调整步骤，就更适合引入 Agent。  \n一句话总结：**Agent 不是让模型无限自我迭代，而是在可控流程里加入模型的规划、判断、工具调用和反馈能力。**  \n![](<images/AI应用开发高频面试题 2026版-41Dgo6GC.png>)",
+                "source": "data\\knowledge\\ai_interview.md",
+                "section": "17. Agent 模式是模型的自我迭代还是 Workflow 的方式？&#x20;",
+                "score": 0.5629
+              }
+            ]
+          },
+          "final_answer": "你好！针对你正在准备的 **AI应用开发实习面试**，关于“**Agent Runtime 是怎么设计的**”这道高频面试题（★★★★☆），我为你整理了结构化的解答思路。\n\n这道题的核心考察点是：**你是否理解 Agent 不是“简单调用一次大模型接口”，而是需要一个运行时系统（Runtime）来管理任务执行的全生命周期。**\n\n以下是为你梳理的回答框架和核心知识点：\n\n### 一、 核心定义（一句话破题）\nAgent Runtime 可以理解为 Agent 的**任务执行引擎**。它的核心作用是：让 Agent 的推理、工具调用、状态更新、异常处理和最终输出，都在一个**可控的执行框架**里完成，负责管理一次任务从开始到结束的完整过程。\n\n### 二、 Runtime 的核心设计流程（面试回答主干）\n在面试中，建议按照以下 **8 个关键模块** 来阐述 Runtime 的设计：\n\n| 设计模块 | 核心职责与实现细节 |\n| :--- | :--- |\n| **1. 任务入口** | 接收用户输入，初始化任务。 |\n| **2. 状态与上下文管理** | 创建并维护执行上下文，包括：用户问题、历史对话信息、当前执行状态、可用工具列表（Tools）以及中间结果。 |\n| **3. 规划与决策** | 将上下文组装成 Prompt 交给大模型，让模型判断下一步动作：是直接生成最终回答，还是需要调用外部工具（Function Calling）。 |\n| **4. 工具调用 (Tool Execution)** | 如果模型决定调用工具，Runtime 负责解析模型生成的 `tool_call`，**校验工具名称和参数合法性**，然后路由并执行对应的工具代码或 API。 |\n| **5. 结果回写** | 工具执行完毕后，Runtime 将返回结果（或错误信息）格式化并**写回上下文**，作为模型下一步推理的依据。 |\n| **6. 循环控制 (Loop Control)** | 因为 Agent 可能会多轮执行，Runtime 必须控制执行循环。例如：**限制最大思考步数（Max Steps）**、限制最大工具调用次数、设置超时时间，避免陷入死循环或导致 Token 成本失控。 |\n| **7. 异常处理与降级** | 处理运行中的各种异常（如：工具调用失败、参数错误、接口超时、模型输出 JSON 格式不合法等）。Runtime 需要决定是**重试、让模型重新规划，还是触发降级策略**（如直接返回兜底话术）。 |\n| **8. 日志与评估 (Tracing)** | 记录详细的执行 Trace（每一步调用了什么工具、入参、出参、耗时、失败原因），方便后续的 Debug、性能优化和效果评估。 |\n\n### 三、 面试加分项（结合企业级落地经验）\n为了让你的回答脱颖而出，可以结合以下两点进阶思考：\n\n1. **结合 Workflow 保证可控性**：\n   - *话术参考*：“在实际企业项目中，我们通常不会让 Runtime 完全自由循环（纯 ReAct 模式），因为稳定性和成本难以控制。更常见的设计是 **Workflow + Agent 混合模式**。主流程由 Workflow 固定编排（如：意图识别 -> 检索 -> 生成），而在某些需要动态判断的节点（如 Query 改写、复杂工具选择），再交由 Agent Runtime 去自主决策。”\n2. **记忆与状态的持久化**：\n   - *话术参考*：“对于长耗时任务，Runtime 还需要设计状态持久化机制（如接入 Redis 或数据库），保存当前的执行进度和中间结果。这样即使服务重启或发生中断，也能从断点恢复，而不是从头开始。”\n\n### 四、 面试实战参考话术（建议熟读并转化为自己的语言）\n\n> “我理解 Agent Runtime 本质上是 Agent 的**任务执行引擎**。\n> \n> 当用户输入任务后，Runtime 首先会**创建执行上下文**，把用户问题、历史记忆和可用工具打包交给大模型。模型判断需要调用工具时，Runtime 会负责**解析 tool call、校验参数并执行工具**，然后把结果**回写到上下文**中让模型继续推理。\n> \n> 在设计上，我认为 Runtime 最关键的是**可控性**。首先是**循环控制**，必须限制最大执行步数和超时时间，防止死循环和成本失控；其次是**异常处理**，遇到工具报错或模型格式输出错误时，要有重试或降级机制；最后是**日志追踪**，记录每一步的 Trace 方便后续排查。\n> \n> 总结来说，Runtime 就是把大模型的‘思考’和外部工具的‘执行’串联起来，并通过状态管理和循环控制，确保复杂任务能在一个**稳定、可控的框架**内闭环。”\n\n---\n**💡 学习建议：**\n你今天的 2 小时学习目标中，可以将重点放在 **Agent 智能体与 Function Calling** 模块。建议你在本地用 LangChain 或 LlamaIndex 手写一个简单的 ReAct 循环（包含 Max iterations 限制和 Tool 错误捕获），这样在面试被追问代码细节时会非常有底气！\n\n需要我为你生成一段带有“循环控制和异常处理”的 Agent Runtime 伪代码示例吗？",
+          "created_at": "2026-06-09 16:03:43"
+        },
+        {
+          "intent": "make_plan",
+          "tool_name": "plan_chain",
+          "tool_input": {
+            "message": "我想 14 天准备 AI 应用开发实习面试，每天学习 2 小时",
+            "fallback_topics": [
+              "RAG",
+              "Agent",
+              "Function Calling",
+              "Memory"
+            ]
+          },
+          "tool_output": {
+            "goal": "14天准备AI应用开发实习面试",
+            "daily_time": "2小时",
+            "focus_topics": [
+              "大模型基础与API调用",
+              "Prompt Engineering",
+              "RAG（检索增强生成）架构",
+              "LangChain/LlamaIndex开发框架",
+              "Agent智能体与Function Calling",
+              "AI应用部署与性能优化"
+            ],
+            "stages": [
+              {
+                "name": "大模型基础与Prompt工程",
+                "days": "第1-3天",
+                "tasks": [
+                  "复习Transformer基础架构及主流开源/闭源大模型特性",
+                  "掌握主流大模型API调用、流式输出（Streaming）及并发处理",
+                  "学习Prompt Engineering高级技巧（Few-shot、CoT、ReAct等）",
+                  "手写实现一个带上下文记忆的多轮对话CLI工具"
+                ]
+              },
+              {
+                "name": "RAG架构与向量数据库",
+                "days": "第4-7天",
+                "tasks": [
+                  "深入理解RAG全链路：文档解析、Chunking策略、Embedding、检索与重排（Rerank）",
+                  "掌握主流向量数据库（Milvus、Chroma、FAISS）的索引原理与API使用",
+                  "学习LangChain/LlamaIndex核心组件（Document Loaders、Retrievers、Chains）",
+                  "搭建一个支持PDF/Markdown解析及混合检索的本地知识库问答系统"
+                ]
+              },
+              {
+                "name": "Agent开发与工具调用",
+                "days": "第8-11天",
+                "tasks": [
+                  "理解Agent核心机制：规划（Planning）、记忆（Memory）、工具调用（Tool Use）",
+                  "深入学习Function Calling原理及复杂JSON Schema的定义与解析",
+                  "掌握LangGraph或AutoGen框架，构建多步推理与状态机工作流",
+                  "开发一个具备联网搜索、代码执行或数据库查询能力的自定义Agent"
+                ]
+              },
+              {
+                "name": "项目复盘与面试冲刺",
+                "days": "第12-14天",
+                "tasks": [
+                  "使用STAR法则重构简历中的AI项目，总结难点（如幻觉抑制、召回率提升、Token降本）",
+                  "复习高频面试题：RAG优化策略、长文本处理方案、大模型评估指标（Ragas等）",
+                  "了解AI应用工程化部署：FastAPI接口封装、Docker容器化、异步队列与缓存机制",
+                  "进行全真模拟面试，复盘技术表达逻辑与项目深度"
+                ]
+              }
+            ]
+          },
+          "final_answer": "{\n  \"goal\": \"14天准备AI应用开发实习面试\",\n  \"daily_time\": \"2小时\",\n  \"focus_topics\": [\n    \"大模型基础与API调用\",\n    \"Prompt Engineering\",\n    \"RAG（检索增强生成）架构\",\n    \"LangChain/LlamaIndex开发框架\",\n    \"Agent智能体与Function Calling\",\n    \"AI应用部署与性能优化\"\n  ],\n  \"stages\": [\n    {\n      \"name\": \"大模型基础与Prompt工程\",\n      \"days\": \"第1-3天\",\n      \"tasks\": [\n        \"复习Transformer基础架构及主流开源/闭源大模型特性\",\n        \"掌握主流大模型API调用、流式输出（Streaming）及并发处理\",\n        \"学习Prompt Engineering高级技巧（Few-shot、CoT、ReAct等）\",\n        \"手写实现一个带上下文记忆的多轮对话CLI工具\"\n      ]\n    },\n    {\n      \"name\": \"RAG架构与向量数据库\",\n      \"days\": \"第4-7天\",\n      \"tasks\": [\n        \"深入理解RAG全链路：文档解析、Chunking策略、Embedding、检索与重排（Rerank）\",\n        \"掌握主流向量数据库（Milvus、Chroma、FAISS）的索引原理与API使用\",\n        \"学习LangChain/LlamaIndex核心组件（Document Loaders、Retrievers、Chains）\",\n        \"搭建一个支持PDF/Markdown解析及混合检索的本地知识库问答系统\"\n      ]\n    },\n    {\n      \"name\": \"Agent开发与工具调用\",\n      \"days\": \"第8-11天\",\n      \"tasks\": [\n        \"理解Agent核心机制：规划（Planning）、记忆（Memory）、工具调用（Tool Use）\",\n        \"深入学习Function Calling原理及复杂JSON Schema的定义与解析\",\n        \"掌握LangGraph或AutoGen框架，构建多步推理与状态机工作流\",\n        \"开发一个具备联网搜索、代码执行或数据库查询能力的自定义Agent\"\n      ]\n    },\n    {\n      \"name\": \"项目复盘与面试冲刺\",\n      \"days\": \"第12-14天\",\n      \"tasks\": [\n        \"使用STAR法则重构简历中的AI项目，总结难点（如幻觉抑制、召回率提升、Token降本）\",\n        \"复习高频面试题：RAG优化策略、长文本处理方案、大模型评估指标（Ragas等）\",\n        \"了解AI应用工程化部署：FastAPI接口封装、Docker容器化、异步队列与缓存机制\",\n        \"进行全真模拟面试，复盘技术表达逻辑与项目深度\"\n      ]\n    }\n  ]\n}",
+          "created_at": "2026-06-09 16:03:10"
+        }
+      ]
+    },
+    {
+      "name": "invalid_missing_message",
+      "status_code": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "message"
+            ],
+            "msg": "Field required",
+            "input": {
+              "user_id": "acceptance-1781020962"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "all_expected_success_status": true,
+    "invalid_request_rejected": true,
+    "intents": {
+      "make_plan": "make_plan",
+      "learn_topic": "learn_topic",
+      "review_record": "review_record",
+      "generate_quiz": "generate_quiz",
+      "grade_answer": "grade_answer"
+    },
+    "trace_counts": {
+      "make_plan": 1,
+      "learn_topic": 1,
+      "review_record": 1,
+      "generate_quiz": 1,
+      "grade_answer": 1
+    },
+    "memory_weaknesses": [
+      "MRR"
+    ],
+    "log_count": 5
+  }
+}
