@@ -12,7 +12,7 @@ from app.agent.state import StudyMateState
 from app.agent.structured import invoke_structured_json
 from app.llm.factory import build_chat_model
 from app.memory.repository import MemoryRepository
-from app.tools.memory import build_memory_context
+from app.tools.memory import build_memory_context, format_memory_context, format_rag_context
 from app.tools.plan import build_local_plan
 from app.tools.quiz import default_expected_points, generate_quiz, grade_answer
 from app.tools.review import extract_learning_signals
@@ -23,18 +23,38 @@ RagFactory = Callable[[], object]
 
 def _build_route_node():
     def route_node(state: StudyMateState) -> StudyMateState:
-        return {"intent": detect_intent(state["message"]), "traces": []}
+        return {
+            "intent": detect_intent(state["message"]),
+            "memory_updated": False,
+            "retrieved_chunks": [],
+            "memory_context": {},
+            "prompt_context": "",
+            "rag_context": format_rag_context([]),
+            "traces": [],
+        }
 
     return route_node
 
 
-def _build_retrieve_node(rag_service_factory: RagFactory | None):
+def _build_retrieve_node(memory_repo: MemoryRepository, rag_service_factory: RagFactory | None):
     def retrieve_node(state: StudyMateState) -> StudyMateState:
         if rag_service_factory is None:
-            return {"retrieved_chunks": []}
-        chunks = rag_service_factory().search(state["message"], top_k=5)
+            chunks = []
+        else:
+            chunks = rag_service_factory().search(state["message"], top_k=5)
+
+        memory_context = build_memory_context(
+            memory_repo,
+            state["user_id"],
+            session_messages=state.get("session_messages", []),
+        )
+        prompt_context = format_memory_context(memory_context)
+        rag_context = format_rag_context(chunks)
         return {
             "retrieved_chunks": chunks,
+            "memory_context": memory_context,
+            "prompt_context": prompt_context,
+            "rag_context": rag_context,
             "traces": [
                 {
                     "tool_name": "rag_retriever",
@@ -51,7 +71,16 @@ def _build_plan_node(memory_repo: MemoryRepository):
     def plan_node(state: StudyMateState) -> StudyMateState:
         model = build_chat_model()
         fallback_plan = build_local_plan(state["message"])
-        plan = invoke_structured_json(model, build_plan_prompt(), StudyPlan, {"message": state["message"]})
+        plan = invoke_structured_json(
+            model,
+            build_plan_prompt(),
+            StudyPlan,
+            {
+                "message": state["message"],
+                "prompt_context": state.get("prompt_context", ""),
+                "rag_context": state.get("rag_context", format_rag_context([])),
+            },
+        )
         memory_repo.save_goal(state["user_id"], plan.goal, plan.daily_time, plan.focus_topics)
         return {
             "answer": plan.model_dump_json(ensure_ascii=False, indent=2),
@@ -76,7 +105,12 @@ def _build_review_node(memory_repo: MemoryRepository):
             model,
             build_review_prompt(),
             ReviewResult,
-            {"message": state["message"], "signals": signals.model_dump_json(ensure_ascii=False)},
+            {
+                "message": state["message"],
+                "signals": signals.model_dump_json(ensure_ascii=False),
+                "prompt_context": state.get("prompt_context", ""),
+                "rag_context": state.get("rag_context", format_rag_context([])),
+            },
         )
         memory_repo.save_learning_record(
             user_id=state["user_id"],
@@ -103,12 +137,15 @@ def _build_review_node(memory_repo: MemoryRepository):
 def _build_learn_node(memory_repo: MemoryRepository):
     def learn_node(state: StudyMateState) -> StudyMateState:
         model = build_chat_model()
-        memory = build_memory_context(memory_repo, state["user_id"])
-        chunks = state.get("retrieved_chunks", [])
-        context = "\n\n".join(f"[{item['section']}] {item['content']}" for item in chunks) or "知识库中没有找到明确依据。"
         chain = build_learn_prompt() | model | StrOutputParser()
-        answer = chain.invoke({"message": state["message"], "memory": memory, "context": context})
-        return {"answer": answer}
+        answer = chain.invoke(
+            {
+                "message": state["message"],
+                "prompt_context": state.get("prompt_context", ""),
+                "rag_context": state.get("rag_context", format_rag_context([])),
+            }
+        )
+        return {"answer": answer, "memory_updated": False}
 
     return learn_node
 
@@ -116,23 +153,33 @@ def _build_learn_node(memory_repo: MemoryRepository):
 def _build_quiz_node(memory_repo: MemoryRepository):
     def quiz_node(state: StudyMateState) -> StudyMateState:
         model = build_chat_model()
-        memory = build_memory_context(memory_repo, state["user_id"])
-        weaknesses = memory.get("weaknesses", [])
+        long_term_memory = state.get("memory_context", {}).get("long_term_memory", {})
+        weakness_items = long_term_memory.get("weaknesses", []) or []
+        weaknesses = [item.get("topic", "") if isinstance(item, dict) else str(item) for item in weakness_items]
+        weaknesses = [topic for topic in weaknesses if topic]
         fallback_questions = generate_quiz(weaknesses, count=5)
         quiz_set = invoke_structured_json(
             model,
             build_quiz_prompt(),
             QuizSet,
-            {"weaknesses": weaknesses or ["RAG", "Agent", "Memory"]},
+            {
+                "weaknesses": weaknesses or ["RAG", "Agent", "Memory"],
+                "prompt_context": state.get("prompt_context", ""),
+                "rag_context": state.get("rag_context", format_rag_context([])),
+            },
         )
-        questions = quiz_set.questions or fallback_questions
+        questions = quiz_set.questions
         answer = "\n".join(f"{question.id}. {question.question}\n参考要点：{'、'.join(question.expected_points)}" for question in questions)
         return {
             "answer": answer,
+            "memory_updated": False,
             "traces": [
                 {
                     "tool_name": "quiz_chain",
-                    "tool_input": {"weaknesses": weaknesses},
+                    "tool_input": {
+                        "weaknesses": weaknesses,
+                        "fallback_question_hints": [question.model_dump() for question in fallback_questions],
+                    },
                     "tool_output": {"questions": [question.model_dump() for question in questions]},
                 }
             ],
@@ -154,6 +201,8 @@ def _build_grade_node(memory_repo: MemoryRepository):
                 "question": "请评价用户本轮技术回答",
                 "expected_points": expected_points,
                 "answer": state["message"],
+                "prompt_context": state.get("prompt_context", ""),
+                "rag_context": state.get("rag_context", format_rag_context([])),
             },
         )
         memory_repo.save_quiz_result(
@@ -188,7 +237,7 @@ def _pick_next(state: StudyMateState) -> Literal["make_plan", "retrieve", "revie
 def build_studymate_graph(memory_repo: MemoryRepository, rag_service_factory: RagFactory | None = None):
     graph = StateGraph(StudyMateState)
     graph.add_node("route", _build_route_node())
-    graph.add_node("retrieve", _build_retrieve_node(rag_service_factory))
+    graph.add_node("retrieve", _build_retrieve_node(memory_repo, rag_service_factory))
     graph.add_node("make_plan", _build_plan_node(memory_repo))
     graph.add_node("learn_topic", _build_learn_node(memory_repo))
     graph.add_node("review_record", _build_review_node(memory_repo))
@@ -196,18 +245,18 @@ def build_studymate_graph(memory_repo: MemoryRepository, rag_service_factory: Ra
     graph.add_node("grade_answer", _build_grade_node(memory_repo))
 
     graph.add_edge(START, "route")
+    graph.add_edge("route", "retrieve")
     graph.add_conditional_edges(
-        "route",
+        "retrieve",
         _pick_next,
         {
             "make_plan": "make_plan",
-            "retrieve": "retrieve",
+            "retrieve": "learn_topic",
             "review_record": "review_record",
             "generate_quiz": "generate_quiz",
             "grade_answer": "grade_answer",
         },
     )
-    graph.add_edge("retrieve", "learn_topic")
     for node in ["make_plan", "learn_topic", "review_record", "generate_quiz", "grade_answer"]:
         graph.add_edge(node, END)
 

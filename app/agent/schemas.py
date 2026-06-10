@@ -12,9 +12,18 @@ class IntentType(StrEnum):
     GRADE_ANSWER = "grade_answer"
 
 
+class ChatMessage(BaseModel):
+    id: int | None = None
+    session_id: str | None = None
+    role: str
+    content: str
+    created_at: str | None = None
+
+
 class ChatRequest(BaseModel):
-    user_id: str = Field(default="default", min_length=1)
     message: str = Field(min_length=1)
+    session_id: str | None = None
+    user_id: str | None = None
 
 
 class ToolTrace(BaseModel):
@@ -25,10 +34,12 @@ class ToolTrace(BaseModel):
 
 class ChatResponse(BaseModel):
     user_id: str
+    session_id: str
     intent: IntentType
     answer: str
     memory_updated: bool = False
     traces: list[ToolTrace] = Field(default_factory=list)
+    messages: list[ChatMessage] = Field(default_factory=list)
 
 
 class StudyPlanStage(BaseModel):
@@ -58,7 +69,7 @@ class QuizQuestion(BaseModel):
 
 
 class QuizSet(BaseModel):
-    questions: list[QuizQuestion]
+    questions: list[QuizQuestion] = Field(min_length=1)
 
 
 class GradeResult(BaseModel):
