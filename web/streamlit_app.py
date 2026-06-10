@@ -187,11 +187,17 @@ def load_sessions() -> list[dict[str, Any]] | None:
 
 def ensure_active_session(sessions: list[dict[str, Any]] | None) -> str | None:
     active_session_id = st.session_state.get("active_session_id")
+    query_session_id = get_query_session_id()
     if sessions is None:
         return active_session_id
 
     session_ids = [str(session.get("id")) for session in sessions if session.get("id")]
     if active_session_id in session_ids:
+        set_active_session(active_session_id)
+        return active_session_id
+    if query_session_id and active_session_id == query_session_id:
+        # Keep the URL-selected session until the detail endpoint proves it is gone.
+        # This avoids clearing the current conversation during refresh/list timing gaps.
         set_active_session(active_session_id)
         return active_session_id
     if active_session_id:
