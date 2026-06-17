@@ -227,10 +227,8 @@ def _build_grade_node(memory_repo: MemoryRepository):
     return grade_node
 
 
-def _pick_next(state: StudyMateState) -> Literal["make_plan", "retrieve", "review_record", "generate_quiz", "grade_answer"]:
+def _pick_next(state: StudyMateState) -> Literal["make_plan", "learn_topic", "review_record", "generate_quiz", "grade_answer"]:
     intent = state["intent"].value
-    if intent == "learn_topic":
-        return "retrieve"
     return intent  # type: ignore[return-value]
 
 
@@ -251,7 +249,7 @@ def build_studymate_graph(memory_repo: MemoryRepository, rag_service_factory: Ra
         _pick_next,
         {
             "make_plan": "make_plan",
-            "retrieve": "learn_topic",
+            "learn_topic": "learn_topic",
             "review_record": "review_record",
             "generate_quiz": "generate_quiz",
             "grade_answer": "grade_answer",

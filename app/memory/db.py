@@ -5,13 +5,13 @@ from pathlib import Path
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS user_profile (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id TEXT NOT NULL UNIQUE,
+    user_id TEXT NOT NULL UNIQUE, 
     goal TEXT,
     daily_time TEXT,
     focus_topics TEXT,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP, 
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP
-);
+);  
 
 CREATE TABLE IF NOT EXISTS learning_records (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
